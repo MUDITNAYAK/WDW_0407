@@ -1,0 +1,56 @@
+body {
+    background-color: lightblue;
+    font-family: Arial;
+    text-align: center;
+}
+
+.main-box {
+    width: 350px;
+    margin: 30px auto;
+    padding: 15px;
+    background-color: #d9f0ed;
+    border: 2px solid white;
+}
+
+h3 {
+    color: white;
+    background-color: #7188bd;
+    padding: 10px;
+    width: 180px;
+    margin: 10px auto 20px;
+}
+
+.login-card {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid lightgray;
+}
+
+.avatar {
+    background-color: royalblue;
+    color: white;
+    font-size: 35px;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 50%;
+    margin: auto;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid lightgray;
+}
+
+button {
+    width: 98%;
+    padding: 10px;
+    color: white;
+    background-color: royalblue;
+    border: none;
+}
+
+a {
+    color: royalblue;
+}
