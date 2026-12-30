@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ABC College Admission 2026</title>
+    <style>
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #ffffff;
+            color: #111111;
+            margin: 24px;
+        }
+
+        .page-box {
+            max-width: 760px;
+            margin: 0 auto;
+            border: 1px solid #90be6d;
+            padding: 20px;
+        }
+
+        header, footer {
+            background-color: #1d2d8c;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px 16px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 24px 0 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        caption {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        th, td {
+            border: 1px solid #b5b5b5;
+            padding: 8px 12px;
+        }
+
+        thead th {
+            background-color: #dfe4f2;
+            text-align: center;
+        }
+
+        tbody td:first-child {
+            text-align: left;
+        }
+
+        tbody td:nth-child(2),
+        tbody td:nth-child(3) {
+            text-align: left;
+        }
+
+        fieldset {
+            border: 1px solid #7a7a7a;
+            padding: 14px 18px 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        legend {
+            font-size: 16px;
+            padding: 0 6px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            border: 1px solid #767676;
+            padding: 5px 6px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 280px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 78px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 6px 14px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-box">
+        <header>
+            <h1>ABC College Admission 2026</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>Courses and Fees</h2>
+                <table>
+                    <caption>Available Courses</caption>
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Seats</th>
+                            <th>Fees</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>B.Tech CSE</td>
+                            <td>120</td>
+                            <td>₹90,000</td>
+                        </tr>
+                        <tr>
+                            <td>BCA</td>
+                            <td>60</td>
+                            <td>₹45,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Application Form</legend>
+
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="course">Course:</label>
+                        <select id="course" name="course" required>
+                            <option value="B.Tech CSE" selected>B.Tech CSE</option>
+                            <option value="BCA">BCA</option>
+                        </select>
+
+                        <label for="statement">Statement:</label>
+                        <textarea id="statement" name="statement" required></textarea>
+
+                        <button type="submit">Apply</button>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            © 2026 ABC College
+        </footer>
+    </div>
+</body>
+</html>
