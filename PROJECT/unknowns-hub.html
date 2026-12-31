@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unknown's Hub | Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #202631; background: #f5f7fb; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { display: flex; align-items: center; gap: 24px; padding: 14px 5%; background: #17243a; color: white; }
+    .brand { color: white; text-decoration: none; font-size: 23px; font-weight: bold; white-space: nowrap; }
+    .brand span { color: #ffb84d; }
+    .search { display: flex; flex: 1; max-width: 650px; }
+    .search input { width: 100%; border: 0; padding: 12px 14px; border-radius: 7px 0 0 7px; outline: none; }
+    .search button { border: 0; padding: 0 17px; border-radius: 0 7px 7px 0; background: #ffb84d; }
+    .header-actions { display: flex; gap: 10px; }
+    .header-btn { border: 1px solid #536077; border-radius: 7px; padding: 10px 12px; color: white; background: transparent; }
+    .header-btn:hover { background: #2d3c55; }
+    .count { display: inline-block; min-width: 20px; margin-left: 4px; padding: 2px 5px; border-radius: 12px; color: #17243a; background: #ffb84d; font-size: 12px; font-weight: bold; }
+    .nav { display: flex; gap: 22px; padding: 11px 5%; background: white; box-shadow: 0 2px 7px #14223812; overflow-x: auto; }
+    .nav a { color: #4b5668; text-decoration: none; white-space: nowrap; }
+    .nav a:hover { color: #e17c10; }
+    .hero { margin: 24px auto; width: 90%; min-height: 210px; padding: 35px 6%; display: flex; align-items: center; justify-content: space-between; border-radius: 16px; color: white; background: linear-gradient(110deg, #253d69, #566fb1); }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 43px); }
+    .hero p { margin: 0 0 20px; color: #e1e8ff; }
+    .hero button { padding: 11px 17px; border: 0; border-radius: 6px; background: #ffb84d; font-weight: bold; }
+    .hero-art { font-size: 75px; padding-right: 4%; }
+    main { width: 90%; margin: 0 auto 45px; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 16px; }
+    .section-title h2 { margin: 0; }
+    .category-row { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 8px; }
+    .category { border: 1px solid #d8deea; border-radius: 20px; padding: 8px 15px; background: white; color: #424d5e; white-space: nowrap; }
+    .category.active, .category:hover { border-color: #253d69; color: white; background: #253d69; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .product-card { position: relative; padding: 15px; border: 1px solid #e5e9f0; border-radius: 11px; background: white; transition: transform .15s, box-shadow .15s; }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #14223814; }
+    .product-art { height: 145px; display: grid; place-items: center; border-radius: 8px; background: #f1f4fa; font-size: 70px; }
+    .heart { position: absolute; top: 23px; right: 23px; border: 0; width: 36px; height: 36px; border-radius: 50%; background: white; font-size: 20px; }
+    .heart.selected { color: #dc3d5c; }
+    .product-card h3 { margin: 13px 0 7px; font-size: 16px; }
+    .rating { color: #cb7b13; font-size: 13px; }
+    .price-row { display: flex; gap: 8px; align-items: center; margin: 10px 0 13px; }
+    .price { font-size: 19px; font-weight: bold; }
+    .old-price { color: #8790a0; text-decoration: line-through; font-size: 13px; }
+    .add-btn { width: 100%; border: 0; border-radius: 6px; padding: 10px; color: white; background: #253d69; }
+    .add-btn:hover { background: #17243a; }
+    .no-results { grid-column: 1 / -1; padding: 35px; text-align: center; color: #667085; background: white; border-radius: 10px; }
+    .footer { padding: 22px 5%; text-align: center; color: #dbe2ef; background: #17243a; }
+    .overlay { display: none; position: fixed; inset: 0; z-index: 5; background: #10182780; }
+    .overlay.show { display: block; }
+    .drawer { position: fixed; z-index: 6; top: 0; right: -430px; width: min(420px, 100%); height: 100vh; padding: 22px; background: white; box-shadow: -8px 0 25px #10182720; transition: right .2s; overflow-y: auto; }
+    .drawer.open { right: 0; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e9f0; padding-bottom: 13px; }
+    .drawer-head h2 { margin: 0; }
+    .close-btn { border: 0; background: transparent; font-size: 25px; }
+    .cart-item { display: grid; grid-template-columns: 55px 1fr auto; gap: 12px; align-items: center; padding: 15px 0; border-bottom: 1px solid #edf0f5; }
+    .cart-emoji { width: 55px; height: 55px; display: grid; place-items: center; border-radius: 7px; background: #f1f4fa; font-size: 30px; }
+    .cart-item h3 { margin: 0 0 5px; font-size: 14px; }
+    .cart-item p { margin: 0; color: #667085; font-size: 13px; }
+    .quantity { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+    .quantity button { width: 24px; height: 24px; border: 1px solid #d8deea; border-radius: 4px; background: white; }
+    .remove { border: 0; background: transparent; color: #c03950; font-size: 12px; }
+    .cart-total { display: flex; justify-content: space-between; margin: 20px 0; font-size: 19px; font-weight: bold; }
+    .checkout { width: 100%; border: 0; border-radius: 6px; padding: 13px; color: white; background: #e88819; font-weight: bold; }
+    .empty { padding: 30px 10px; text-align: center; color: #687385; }
+    .toast { position: fixed; z-index: 10; left: 50%; bottom: 20px; transform: translate(-50%, 20px); opacity: 0; padding: 12px 18px; border-radius: 7px; color: white; background: #17243a; transition: .2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .topbar { flex-wrap: wrap; gap: 12px; } .search { order: 3; flex-basis: 100%; max-width: none; } .header-actions { margin-left: auto; } }
+    @media (max-width: 480px) { .hero { min-height: 180px; padding: 25px; } .hero-art { font-size: 48px; padding: 0; } main, .hero { width: 92%; } .product-grid { gap: 10px; } .product-card { padding: 10px; } .product-art { height: 115px; font-size: 52px; } .header-btn { padding: 8px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Unknown's <span>Hub</span></a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search for products..." aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <div class="header-actions">
+      <button class="header-btn" id="favoritesButton">♡ Favourites <span class="count" id="favoriteCount">0</span></button>
+      <button class="header-btn" id="cartButton">🛒 Cart <span class="count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Product categories">
+    <a href="#products" data-category="All">All Products</a>
+    <a href="#products" data-category="Electronics">Electronics</a>
+    <a href="#products" data-category="Fashion">Fashion</a>
+    <a href="#products" data-category="Home">Home</a>
+    <a href="#products" data-category="Books">Books</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Find something you love.</h1>
+      <p>Good picks for everyday life, all in one place.</p>
+      <button id="shopNow">Explore products</button>
+    </div>
+    <div class="hero-art" aria-hidden="true">🛍️</div>
+  </section>
+
+  <main id="products">
+    <div class="section-title"><h2 id="listingTitle">Popular Products</h2></div>
+    <div class="category-row" id="categoryButtons"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <footer class="footer">© 2026 Unknown's Hub · Student demo shopping website</footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Your Cart</h2>
+      <button class="close-btn" id="closeDrawer" aria-label="Close">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartBottom"></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Sample products for the shop. You can change names, prices and emojis here.
+    const products = [
+      { id: 1, name: "Wireless Headphones", category: "Electronics", price: 2499, oldPrice: 3299, emoji: "🎧", rating: "★★★★☆" },
+      { id: 2, name: "Smart Watch", category: "Electronics", price: 1899, oldPrice: 2499, emoji: "⌚", rating: "★★★★☆" },
+      { id: 3, name: "Everyday Backpack", category: "Fashion", price: 1299, oldPrice: 1699, emoji: "🎒", rating: "★★★★★" },
+      { id: 4, name: "Classic Sneakers", category: "Fashion", price: 2199, oldPrice: 2799, emoji: "👟", rating: "★★★★☆" },
+      { id: 5, name: "Coffee Mug Set", category: "Home", price: 699, oldPrice: 899, emoji: "☕", rating: "★★★★☆" },
+      { id: 6, name: "Desk Lamp", category: "Home", price: 999, oldPrice: 1299, emoji: "💡", rating: "★★★★★" },
+      { id: 7, name: "The Art of Learning", category: "Books", price: 499, oldPrice: 599, emoji: "📚", rating: "★★★★★" },
+      { id: 8, name: "Portable Speaker", category: "Electronics", price: 1599, oldPrice: 1999, emoji: "🔊", rating: "★★★★☆" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("unknownHubCart")) || [];
+    let favorites = JSON.parse(localStorage.getItem("unknownHubFavorites")) || [];
+    let selectedCategory = "All";
+    let searchText = "";
+    let showFavorites = false;
+
+    const productGrid = document.getElementById("productGrid");
+    const categoryNames = ["All", "Electronics", "Fashion", "Home", "Books"];
+
+    function money(amount) {
+      return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function saveData() {
+      localStorage.setItem("unknownHubCart", JSON.stringify(cart));
+      localStorage.setItem("unknownHubFavorites", JSON.stringify(favorites));
+    }
+
+    function drawCategories() {
+      const box = document.getElementById("categoryButtons");
+      box.innerHTML = "";
+      categoryNames.forEach(function(category) {
+        const button = document.createElement("button");
+        button.className = "category" + (selectedCategory === category ? " active" : "");
+        button.textContent = category;
+        button.addEventListener("click", function() {
+          selectedCategory = category;
+          drawCategories();
+          drawProducts();
+        });
+        box.appendChild(button);
+      });
+    }
+
+    function drawProducts() {
+      let list = products.filter(function(product) {
+        const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+        const matchesSearch = product.name.toLowerCase().includes(searchText.toLowerCase());
+        const matchesFavorites = !showFavorites || favorites.includes(product.id);
+        return matchesCategory && matchesSearch && matchesFavorites;
+      });
+
+      document.getElementById("listingTitle").textContent = showFavorites ? "Your Favourites" : (searchText ? "Search Results" : "Popular Products");
+      productGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        productGrid.innerHTML = '<div class="no-results">No products found. Try another search or category.</div>';
+        return;
+      }
+
+      list.forEach(function(product) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const isFavorite = favorites.includes(product.id);
+        card.innerHTML = `
+          <div class="product-art">${product.emoji}</div>
+          <button class="heart ${isFavorite ? "selected" : ""}" aria-label="Add to favourites">${isFavorite ? "♥" : "♡"}</button>
+          <h3>${product.name}</h3>
+          <div class="rating">${product.rating} <span style="color:#77808e">(${product.category})</span></div>
+          <div class="price-row"><span class="price">${money(product.price)}</span><span class="old-price">${money(product.oldPrice)}</span></div>
+          <button class="add-btn">Add to Cart</button>`;
+
+        card.querySelector(".heart").addEventListener("click", function() {
+          if (favorites.includes(product.id)) {
+            favorites = favorites.filter(function(id) { return id !== product.id; });
+          } else {
+            favorites.push(product.id);
+          }
+          saveData();
+          updateCounts();
+          drawProducts();
+        });
+        card.querySelector(".add-btn").addEventListener("click", function() {
+          addToCart(product.id);
+        });
+        productGrid.appendChild(card);
+      });
+    }
+
+    function updateCounts() {
+      document.getElementById("cartCount").textContent = cart.reduce(function(total, item) { return total + item.quantity; }, 0);
+      document.getElementById("favoriteCount").textContent = favorites.length;
+    }
+
+    function addToCart(id) {
+      const item = cart.find(function(cartItem) { return cartItem.id === id; });
+      if (item) item.quantity++;
+      else cart.push({ id: id, quantity: 1 });
+      saveData();
+      updateCounts();
+      showToast("Added to your cart");
+    }
+
+    function drawCart() {
+      const itemsBox = document.getElementById("cartItems");
+      const bottom = document.getElementById("cartBottom");
+      itemsBox.innerHTML = "";
+      bottom.innerHTML = "";
+
+      if (cart.length === 0) {
+        itemsBox.innerHTML = '<div class="empty">Your cart is empty. Add a product to get started.</div>';
+        return;
+      }
+
+      cart.forEach(function(item) {
+        const product = products.find(function(p) { return p.id === item.id; });
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-emoji">${product.emoji}</div>
+          <div><h3>${product.name}</h3><p>${money(product.price)} each</p>
+            <div class="quantity">
+              <button class="minus" aria-label="Decrease quantity">−</button>
+              <span>${item.quantity}</span>
+              <button class="plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button class="remove">Remove</button>`;
+        row.querySelector(".minus").addEventListener("click", function() { changeQuantity(item.id, -1); });
+        row.querySelector(".plus").addEventListener("click", function() { changeQuantity(item.id, 1); });
+        row.querySelector(".remove").addEventListener("click", function() { removeFromCart(item.id); });
+        itemsBox.appendChild(row);
+      });
+
+      const total = cart.reduce(function(sum, item) {
+        const product = products.find(function(p) { return p.id === item.id; });
+        return sum + product.price * item.quantity;
+      }, 0);
+      bottom.innerHTML = `<div class="cart-total"><span>Total</span><span>${money(total)}</span></div><button class="checkout">Proceed to Checkout</button>`;
+      bottom.querySelector(".checkout").addEventListener("click", checkout);
+    }
+
+    function changeQuantity(id, amount) {
+      const item = cart.find(function(cartItem) { return cartItem.id === id; });
+      item.quantity += amount;
+      if (item.quantity <= 0) cart = cart.filter(function(cartItem) { return cartItem.id !== id; });
+      saveData();
+      updateCounts();
+      drawCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(function(item) { return item.id !== id; });
+      saveData();
+      updateCounts();
+      drawCart();
+    }
+
+    function openCart() {
+      showFavorites = false;
+      document.getElementById("drawerTitle").textContent = "Your Cart";
+      drawCart();
+      document.getElementById("overlay").classList.add("show");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("overlay").classList.remove("show");
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function checkout() {
+      alert("Thanks for shopping at Unknown's Hub! This is a demo checkout, so no payment was taken.");
+      cart = [];
+      saveData();
+      updateCounts();
+      drawCart();
+      closeCart();
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove("show"); }, 1800);
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      searchText = document.getElementById("searchInput").value.trim();
+      showFavorites = false;
+      drawProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", function(event) {
+      searchText = event.target.value.trim();
+      showFavorites = false;
+      drawProducts();
+    });
+
+    document.getElementById("favoritesButton").addEventListener("click", function() {
+      showFavorites = !showFavorites;
+      searchText = "";
+      document.getElementById("searchInput").value = "";
+      drawProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("cartButton").addEventListener("click", openCart);
+    document.getElementById("closeDrawer").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+    document.getElementById("shopNow").addEventListener("click", function() {
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    });
+
+    drawCategories();
+    drawProducts();
+    updateCounts();
+  </script>
+</body>
+</html>
