@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <h1 align="center">Student Registration Form</h1>
+    <hr>
+    <form method="post" action="submit.html" autocomplete="on">
+        <label for="full-name">Full Name:</label>
+        <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required><br><br>
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="Enter a valid email" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required><br><br>
+        <label for="gender">Gender:</label>
+        <input type="radio" id="male" name="gender" value="male" required><label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female" required><label for="female">Female</label>
+        <input type="radio" id="other" name="gender" value="other" required><label for="other">Other</label><br><br>
+        <label for="course">Course:</label>
+        <select id="course" name="course" required>
+            <option selected>--Select course--</option>
+            <option>B.tech</option>
+            <option>BBA</option>
+            <option>BCA</option>
+        </select><br><br>
+        <label for="contact">Contact No.:</label>
+        <input type="tel" id="contact" name="contact" placeholder="Enter your contact number" required><br><br>
+        <label for="address">Address:</label><br>
+        <textarea id="address" rows="4" cols="40" placeholder="Enter your address" required></textarea><br><br>
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+        <hr>
+        <p align="center">&copy; 2025 Student Registration Portal</p>
+    </form>
+</body>
+</html>
